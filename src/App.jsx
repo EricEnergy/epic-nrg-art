@@ -190,8 +190,76 @@ function About() {
   );
 }
 
+// Soft gate only: this is client-side, so the password lives in the JS bundle
+// and anyone technical can find it. It keeps casual visitors out of the blog;
+// it is NOT real security. Don't put anything truly private behind it.
+const BLOG_PASSWORD = '2121';
+const BLOG_UNLOCK_KEY = 'epic-nrg-blog-unlocked';
+
+function BlogGate({ onUnlock }) {
+  const [value, setValue] = useState('');
+  const [error, setError] = useState(false);
+  const submit = (e) => {
+    e.preventDefault();
+    if (value.trim() === BLOG_PASSWORD) {
+      try {
+        sessionStorage.setItem(BLOG_UNLOCK_KEY, '1');
+      } catch {
+        // sessionStorage unavailable (private mode etc.) — unlock anyway for this view.
+      }
+      onUnlock();
+    } else {
+      setError(true);
+      setValue('');
+    }
+  };
+  return (
+    <main className="page narrow blog-gate">
+      <p className="eyebrow">Blog</p>
+      <h1 className="page-title">Notes from both brains</h1>
+      <p className="lede">
+        This corner of the site is password-only. If Eric gave you the code, enter it below.
+      </p>
+      <form className="gate-form" onSubmit={submit}>
+        <label>
+          Password
+          <input
+            type="password"
+            inputMode="numeric"
+            autoComplete="off"
+            autoFocus
+            value={value}
+            onChange={(e) => {
+              setValue(e.target.value);
+              setError(false);
+            }}
+            placeholder="••••"
+            aria-label="Blog password"
+          />
+        </label>
+        <button className="button gold" type="submit">Enter</button>
+        {error && (
+          <p className="gate-error" role="alert">
+            That's not it — try again.
+          </p>
+        )}
+      </form>
+    </main>
+  );
+}
+
 function Blog() {
+  const [unlocked, setUnlocked] = useState(() => {
+    try {
+      return sessionStorage.getItem(BLOG_UNLOCK_KEY) === '1';
+    } catch {
+      return false;
+    }
+  });
   const [open, setOpen] = useState(posts[0].slug);
+  if (!unlocked) {
+    return <BlogGate onUnlock={() => setUnlocked(true)} />;
+  }
   return (
     <main className="page narrow">
       <p className="eyebrow">Blog</p>
