@@ -59,6 +59,21 @@ export const pieces = [
 
 export const posts = [
   {
+    slug: 'to-a-bitch-from-a-bigger-bitch',
+    title: 'To a bitch, from a bigger bitch',
+    date: 'December 21, 2026',
+    excerpt:
+      'Worked till seven, then the bar Christmas party. The girl with the most attitude got my gift — and honestly, it could not have landed more perfectly.',
+    body: [
+      'So today I worked until seven and then we had the Christmas party with the gift giving, white elephant style.',
+      'The girl with like the most amount of attitude got my gift. On the gift I put "to a bitch from a bigger bitch" and it’s actually kind of funny because she actually is the biggest bitch at the bar. I still get along with her though, it’s just funny.',
+      'But she got my gift, and I guess it’s actually something I wanted to give Tommy, the owner of the bar. And she actually nicely gave me everything without exchanging anything, so that was cool of her.',
+      'It’s 1:30 in the morning right now. I’m trying to go home because one dude was being a creep, and then I had to get aggressive and kick him out.',
+      'Merry Christmas from the Rusty Nail, I guess.',
+    ],
+    signoff: '— Eric',
+  },
+  {
     slug: 'the-wrong-room',
     title: 'The wrong room',
     date: 'December 19, 2026',
