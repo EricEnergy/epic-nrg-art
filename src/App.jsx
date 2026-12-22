@@ -48,7 +48,7 @@ function Footer() {
   return (
     <footer className="site-footer">
       <p className="footer-name">ERIC SIMMONS</p>
-      <p>Photographs, folded. Nashville, Tennessee.</p>
+      <p>Mirrored realities. Nashville, Tennessee.</p>
       <p className="footer-links">
         <a href="https://instagram.com/epic.nrg" target="_blank" rel="noreferrer">
           Instagram @epic.nrg
@@ -64,11 +64,11 @@ function Home() {
   return (
     <main>
       <section className="hero">
-        <img src="assets/train-yard.jpg" alt="Train yard photograph folded into a symmetrical cityscape" />
+        <img src="assets/train-yard.jpg" alt="Train yard photograph mirrored into a symmetrical cityscape" />
         <div className="hero-overlay">
           <p className="eyebrow">Nashville · Mirrored Photography</p>
           <h1>ERIC SIMMONS</h1>
-          <p className="hero-line">Photographs, folded.</p>
+          <p className="hero-line">Mirrored realities.</p>
           <div className="hero-actions">
             <a className="button gold" href="#/gallery">View the gallery</a>
             <a className="button ghost" href="#/about">Meet the artist</a>
@@ -78,10 +78,10 @@ function Home() {
 
       <section className="section intro">
         <p className="eyebrow">The work</p>
-        <h2>Real photographs, folded in on themselves</h2>
+        <h2>Real photographs, mirrored into new realities</h2>
         <p>
           Train yards, city lights, forests, an eclipse sky — each piece starts as a real
-          photograph, then folds into something symmetrical, strange, and new. Always pictured
+          photograph, then mirrors into something symmetrical, strange, and new. Always pictured
           big, on canvas. Never as little prints.
         </p>
       </section>
@@ -124,7 +124,7 @@ function PieceCard({ piece }) {
       <p className="piece-subject">{piece.subject}</p>
       <p>{piece.note}</p>
       <p className="piece-meta">
-        Limited signed edition · Canvas, approx. 30″ × 16″ · <strong>$300</strong>
+        Limited signed edition · Canvas, 32″ × 22.5″ · <strong>$300</strong>
       </p>
     </article>
   );
@@ -134,10 +134,12 @@ function Gallery() {
   return (
     <main className="page">
       <p className="eyebrow">Gallery</p>
-      <h1 className="page-title">Photographs, folded</h1>
+      <h1 className="page-title">Mirrored realities</h1>
       <p className="lede">
         Each canvas is a limited, signed and numbered edition. Artist-supervised archival print
-        on canvas. Original photograph by the artist, digitally folded — process disclosed.
+        on canvas. Original photograph by the artist, digitally mirrored — process disclosed.
+        Additional sizes available on request, including large-format for lobbies and offices.
+        Pricing on inquiry.
       </p>
       <div className="grid two">
         {pieces.map((piece) => (
@@ -162,15 +164,15 @@ function About() {
         <div>
           <p className="eyebrow">About the artist</p>
           <h1 className="page-title tall">ERIC SIMMONS</h1>
-          <p className="hero-line small">Photographs, folded.</p>
+          <p className="hero-line small">Mirrored realities.</p>
           <p>
             My father was a Disney animator. He brought Photoshop into our house when I was 13,
             and I have been self-taught in Photoshop and photography ever since — along with just
             about every other form of art I could get my hands on, from digital work to painting.
           </p>
           <p>
-            These pieces start as real photographs — train yards, city lights, forests, an eclipse
-            sky — then I fold them in on themselves until they become something symmetrical,
+            These pieces start as real photographs — subway rides, city lights, forests, an eclipse
+            sky — then I mirror them in on themselves until they become something symmetrical,
             strange, and new. I always pictured them big, on canvas, not as little prints.
           </p>
           <p>
@@ -353,7 +355,6 @@ function Blog() {
 }
 
 function Contact() {
-  const [sent, setSent] = useState(false);
   return (
     <main className="page narrow">
       <p className="eyebrow">Contact</p>
@@ -363,6 +364,10 @@ function Contact() {
         invitation? Reach out — I read everything.
       </p>
       <div className="contact-cards">
+        <a className="contact-card" href="mailto:ericnrgnash@gmail.com?subject=Art%20inquiry">
+          <span className="contact-label">Email</span>
+          <strong>ericnrgnash@gmail.com</strong>
+        </a>
         <a className="contact-card" href="https://instagram.com/epic.nrg" target="_blank" rel="noreferrer">
           <span className="contact-label">Instagram</span>
           <strong>@epic.nrg</strong>
@@ -372,45 +377,10 @@ function Contact() {
           <strong>epic-nrg</strong>
         </div>
       </div>
-      {sent ? (
-        <p className="note">Thanks — your note is noted. For the fastest reply, DM @epic.nrg on Instagram.</p>
-      ) : (
-        <form
-          className="contact-form"
-          onSubmit={(e) => {
-            e.preventDefault();
-            setSent(true);
-          }}
-        >
-          <label>
-            Name
-            <input required name="name" autoComplete="name" />
-          </label>
-          <label>
-            Email
-            <input required type="email" name="email" autoComplete="email" />
-          </label>
-          <label>
-            What are you interested in?
-            <select name="interest" defaultValue="A canvas">
-              <option>A canvas</option>
-              <option>A commission</option>
-              <option>Licensing / hotel or corporate art</option>
-              <option>A show or exhibition</option>
-              <option>Something else</option>
-            </select>
-          </label>
-          <label>
-            Message
-            <textarea required name="message" rows="6" />
-          </label>
-          <button className="button gold" type="submit">Send inquiry</button>
-          <p className="form-note">
-            Form is a front-end placeholder until email handling is wired up — Instagram DM is
-            fastest for now.
-          </p>
-        </form>
-      )}
+      <p className="note">
+        For purchases, commissions, and licensing, email is best. For a quick hello, Instagram
+        DM works too.
+      </p>
     </main>
   );
 }

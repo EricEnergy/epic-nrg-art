@@ -1,4 +1,4 @@
-# Eric Simmons — Photographs, Folded
+# Eric Simmons — Mirrored Realities
 
 **Live site: https://ericenergy.github.io/epic-nrg-art/**
 
