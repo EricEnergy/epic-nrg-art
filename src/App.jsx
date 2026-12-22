@@ -145,8 +145,8 @@ function Gallery() {
         ))}
       </div>
       <p className="note">
-        More pieces from the ten-canvas collection are being photographed for the site. For
-        availability, commissions, or licensing, reach out on the contact page.
+        The full ten-canvas collection. For availability, commissions, or licensing, reach out
+        on the contact page.
       </p>
     </main>
   );

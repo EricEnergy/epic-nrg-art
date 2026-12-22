@@ -62,4 +62,11 @@ export const pieces = [
     subject: 'Diamond-shaped trees at sunset, folded',
     note: 'Branches folded into a diamond.',
   },
+  {
+    slug: 'caves',
+    title: 'Caves',
+    image: 'assets/caves.jpg',
+    subject: 'Cave formations, folded',
+    note: 'Stone, mirrored into a cathedral underground.',
+  },
 ];
