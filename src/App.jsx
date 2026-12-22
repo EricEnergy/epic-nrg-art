@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { pieces, posts } from './data/content.js';
+import { pieces } from './data/content.js';
+import { encryptedBlog } from './data/blog.enc.js';
 
 const pages = [
   { id: 'home', label: 'Home' },
@@ -106,7 +107,7 @@ function Home() {
             The full collection, hung together — a little kaleidoscope cave built in a brewery.
             Read what the night taught me about rooms, prices, and where this work belongs next.
           </p>
-          <a className="button ghost" href="#/blog">Read “The wrong room”</a>
+          <a className="button ghost" href="#/blog">Read the blog</a>
         </div>
       </section>
     </main>
@@ -190,27 +191,60 @@ function About() {
   );
 }
 
-// Soft gate only: this is client-side, so the password lives in the JS bundle
-// and anyone technical can find it. It keeps casual visitors out of the blog;
-// it is NOT real security. Don't put anything truly private behind it.
-const BLOG_PASSWORD = '2121';
-const BLOG_UNLOCK_KEY = 'epic-nrg-blog-unlocked';
+// Blog posts are encrypted (AES-256-GCM, PBKDF2-SHA256 key derivation) before
+// they ever reach this repo, so the public source only contains ciphertext.
+// Decryption happens here in the browser; the passphrase is never stored.
+function base64ToBytes(b64) {
+  const bin = atob(b64);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i += 1) bytes[i] = bin.charCodeAt(i);
+  return bytes;
+}
+
+async function decryptPosts(passphrase) {
+  const normalized = passphrase.trim().toLowerCase().replace(/\s+/g, ' ');
+  const keyMaterial = await crypto.subtle.importKey(
+    'raw',
+    new TextEncoder().encode(normalized),
+    'PBKDF2',
+    false,
+    ['deriveKey'],
+  );
+  const key = await crypto.subtle.deriveKey(
+    {
+      name: 'PBKDF2',
+      salt: base64ToBytes(encryptedBlog.salt),
+      iterations: encryptedBlog.iterations,
+      hash: 'SHA-256',
+    },
+    keyMaterial,
+    { name: 'AES-GCM', length: 256 },
+    false,
+    ['decrypt'],
+  );
+  const plaintext = await crypto.subtle.decrypt(
+    { name: 'AES-GCM', iv: base64ToBytes(encryptedBlog.iv) },
+    key,
+    base64ToBytes(encryptedBlog.ciphertext),
+  );
+  return JSON.parse(new TextDecoder().decode(plaintext));
+}
 
 function BlogGate({ onUnlock }) {
   const [value, setValue] = useState('');
   const [error, setError] = useState(false);
-  const submit = (e) => {
+  const [busy, setBusy] = useState(false);
+  const submit = async (e) => {
     e.preventDefault();
-    if (value.trim() === BLOG_PASSWORD) {
-      try {
-        sessionStorage.setItem(BLOG_UNLOCK_KEY, '1');
-      } catch {
-        // sessionStorage unavailable (private mode etc.) — unlock anyway for this view.
-      }
-      onUnlock();
-    } else {
+    setBusy(true);
+    try {
+      const posts = await decryptPosts(value);
+      onUnlock(posts);
+    } catch {
       setError(true);
       setValue('');
+    } finally {
+      setBusy(false);
     }
   };
   return (
@@ -218,14 +252,14 @@ function BlogGate({ onUnlock }) {
       <p className="eyebrow">Blog</p>
       <h1 className="page-title">Notes from both brains</h1>
       <p className="lede">
-        This corner of the site is password-only. If Eric gave you the code, enter it below.
+        This corner of the site is passphrase-only — and actually encrypted, not just hidden.
+        If Eric gave you the passphrase, enter it below.
       </p>
       <form className="gate-form" onSubmit={submit}>
         <label>
-          Password
+          Passphrase
           <input
             type="password"
-            inputMode="numeric"
             autoComplete="off"
             autoFocus
             value={value}
@@ -233,11 +267,13 @@ function BlogGate({ onUnlock }) {
               setValue(e.target.value);
               setError(false);
             }}
-            placeholder="••••"
-            aria-label="Blog password"
+            placeholder="Passphrase"
+            aria-label="Blog passphrase"
           />
         </label>
-        <button className="button gold" type="submit">Enter</button>
+        <button className="button gold" type="submit" disabled={busy}>
+          {busy ? 'Decrypting…' : 'Enter'}
+        </button>
         {error && (
           <p className="gate-error" role="alert">
             That's not it — try again.
@@ -249,16 +285,17 @@ function BlogGate({ onUnlock }) {
 }
 
 function Blog() {
-  const [unlocked, setUnlocked] = useState(() => {
-    try {
-      return sessionStorage.getItem(BLOG_UNLOCK_KEY) === '1';
-    } catch {
-      return false;
-    }
-  });
-  const [open, setOpen] = useState(posts[0].slug);
-  if (!unlocked) {
-    return <BlogGate onUnlock={() => setUnlocked(true)} />;
+  const [posts, setPosts] = useState(null);
+  const [open, setOpen] = useState(null);
+  if (!posts) {
+    return (
+      <BlogGate
+        onUnlock={(decrypted) => {
+          setPosts(decrypted);
+          setOpen(decrypted[0]?.slug ?? null);
+        }}
+      />
+    );
   }
   return (
     <main className="page narrow">
