@@ -178,15 +178,9 @@ function About() {
           <p>
             By day I am a software engineer. The rest of the time, I am this. A complex,
             left-brained and right-brained individual — logic on one side, kaleidoscopes on the
-            other — and somehow both halves keep ending up in the work.
+            other — and somehow both halves keep ending up in the work. Based in the Nashville,
+            Tennessee area.
           </p>
-          <ul className="facts">
-            <li>Son of a Disney animator — Photoshop landed in his house at age 13 and never left</li>
-            <li>Self-taught in Photoshop, photography, digital art, and painting</li>
-            <li>Software engineer by day, artist the rest of the time</li>
-            <li>Complex, left-brained and right-brained</li>
-            <li>Based in the Nashville, Tennessee area</li>
-          </ul>
         </div>
       </div>
     </main>
