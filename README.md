@@ -1,5 +1,7 @@
 # Eric Simmons — Photographs, Folded
 
+**Live site: https://ericenergy.github.io/epic-nrg-art/**
+
 Dark, gallery-style portfolio + blog for Eric Simmons' mirrored photography.
 React + Vite, hash-based routing (works on GitHub Pages without rewrites).
 
