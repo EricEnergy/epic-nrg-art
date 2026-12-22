@@ -203,6 +203,24 @@ function base64ToBytes(b64) {
 
 async function decryptPosts(passphrase) {
   const normalized = passphrase.trim().toLowerCase().replace(/\s+/g, ' ');
+  // Accept the ou/oo spelling variants of the name either way.
+  const candidates = [
+    normalized,
+    normalized.replace('leeloo', 'leelou'),
+    normalized.replace('leelou', 'leeloo'),
+  ].filter((v, i, a) => a.indexOf(v) === i);
+  let lastError;
+  for (const candidate of candidates) {
+    try {
+      return await decryptWith(candidate);
+    } catch (err) {
+      lastError = err;
+    }
+  }
+  throw lastError;
+}
+
+async function decryptWith(normalized) {
   const keyMaterial = await crypto.subtle.importKey(
     'raw',
     new TextEncoder().encode(normalized),
@@ -234,6 +252,7 @@ function BlogGate({ onUnlock }) {
   const [value, setValue] = useState('');
   const [error, setError] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [show, setShow] = useState(false);
   const submit = async (e) => {
     e.preventDefault();
     setBusy(true);
@@ -259,8 +278,11 @@ function BlogGate({ onUnlock }) {
         <label>
           Passphrase
           <input
-            type="password"
+            type={show ? 'text' : 'password'}
             autoComplete="off"
+            autoCapitalize="none"
+            autoCorrect="off"
+            spellCheck="false"
             autoFocus
             value={value}
             onChange={(e) => {
@@ -271,6 +293,9 @@ function BlogGate({ onUnlock }) {
             aria-label="Blog passphrase"
           />
         </label>
+        <button className="button ghost" type="button" onClick={() => setShow(!show)}>
+          {show ? 'Hide passphrase' : 'Show passphrase'}
+        </button>
         <button className="button gold" type="submit" disabled={busy}>
           {busy ? 'Decrypting…' : 'Enter'}
         </button>
