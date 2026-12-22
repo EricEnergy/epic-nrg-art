@@ -55,5 +55,11 @@ export const pieces = [
     subject: 'Tree canopy, folded',
     note: 'One tree, twice — a cathedral of branches.',
   },
+  {
+    slug: 'sunset-trees-2',
+    title: 'Sunset Trees Two',
+    image: 'assets/sunset-trees-2.jpg',
+    subject: 'Diamond-shaped trees at sunset, folded',
+    note: 'Branches folded into a diamond.',
+  },
 ];
-
