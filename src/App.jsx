@@ -54,7 +54,9 @@ function Footer() {
           Instagram @epic.nrg
         </a>
         <span aria-hidden="true">·</span>
-        <span>Venmo epic-nrg</span>
+        <a href="https://venmo.com/u/@EPIC-NRG" target="_blank" rel="noreferrer">
+          Venmo epic-nrg
+        </a>
       </p>
     </footer>
   );
@@ -366,10 +368,10 @@ function Contact() {
           <span className="contact-label">Instagram</span>
           <strong>@epic.nrg</strong>
         </a>
-        <div className="contact-card">
+        <a className="contact-card" href="https://venmo.com/u/@EPIC-NRG" target="_blank" rel="noreferrer">
           <span className="contact-label">Venmo</span>
           <strong>epic-nrg</strong>
-        </div>
+        </a>
       </div>
       <p className="note">
         For purchases, commissions, and licensing, email is best. For a quick hello, Instagram
