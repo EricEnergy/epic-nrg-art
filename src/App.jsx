@@ -27,6 +27,22 @@ function useHashPage() {
   return page;
 }
 
+const VENMO_WEB = 'https://venmo.com/u/EPIC-NRG';
+const VENMO_APP = 'venmo://paycharge?txn=pay&recipients=EPIC-NRG';
+
+function openVenmo(event) {
+  const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+  if (!isMobile) return;
+  event.preventDefault();
+  const fallback = setTimeout(() => {
+    window.location.href = VENMO_WEB;
+  }, 1500);
+  const cancel = () => clearTimeout(fallback);
+  window.addEventListener('pagehide', cancel, { once: true });
+  document.addEventListener('visibilitychange', cancel, { once: true });
+  window.location.href = VENMO_APP;
+}
+
 function Header({ page }) {
   return (
     <header className="site-header">
@@ -54,7 +70,7 @@ function Footer() {
           Instagram @epic.nrg
         </a>
         <span aria-hidden="true">·</span>
-        <a href="https://venmo.com/u/@EPIC-NRG" target="_blank" rel="noreferrer">
+        <a href={VENMO_WEB} onClick={openVenmo} target="_blank" rel="noreferrer">
           Venmo epic-nrg
         </a>
       </p>
@@ -368,7 +384,7 @@ function Contact() {
           <span className="contact-label">Instagram</span>
           <strong>@epic.nrg</strong>
         </a>
-        <a className="contact-card" href="https://venmo.com/u/@EPIC-NRG" target="_blank" rel="noreferrer">
+        <a className="contact-card" href={VENMO_WEB} onClick={openVenmo} target="_blank" rel="noreferrer">
           <span className="contact-label">Venmo</span>
           <strong>epic-nrg</strong>
         </a>
