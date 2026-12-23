@@ -43,6 +43,60 @@ function openVenmo(event) {
   window.location.href = VENMO_APP;
 }
 
+const GMAIL_WEB = 'https://mail.google.com/mail/?view=cm&fs=1&to=ericnrgnash@gmail.com&su=Art%20inquiry';
+const GMAIL_APP = 'googlegmail:///co?to=ericnrgnash@gmail.com&subject=Art%20inquiry';
+
+function openGmail(event) {
+  const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+  if (!isMobile) return;
+  event.preventDefault();
+  const fallback = setTimeout(() => {
+    window.location.href = GMAIL_WEB;
+  }, 1500);
+  const cancel = () => clearTimeout(fallback);
+  window.addEventListener('pagehide', cancel, { once: true });
+  document.addEventListener('visibilitychange', cancel, { once: true });
+  window.location.href = GMAIL_APP;
+}
+
+function GmailIcon() {
+  return (
+    <svg className="contact-icon" viewBox="0 0 48 48" aria-hidden="true">
+      <path fill="#EA4335" d="M6 40V14l18 13 18-13v26a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z" opacity="0" />
+      <path fill="#4285F4" d="M42 40h-6V22l6-4.5z" />
+      <path fill="#34A853" d="M6 40h6V22L6 17.5z" />
+      <path fill="#FBBC04" d="M12 22V10.5L6 6v11.5z" />
+      <path fill="#EA4335" d="M36 10.5V22L24 13 12 22V10.5L24 19z" transform="translate(0,-4)" />
+      <path fill="#C5221F" d="M42 6l-6 4.5V22l6-4.5z" />
+    </svg>
+  );
+}
+
+function InstagramIcon() {
+  return (
+    <svg className="contact-icon" viewBox="0 0 48 48" aria-hidden="true">
+      <defs>
+        <linearGradient id="ig-grad" x1="0" y1="48" x2="48" y2="0" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#FEDA75" /><stop offset=".35" stopColor="#FA7E1E" />
+          <stop offset=".65" stopColor="#D62976" /><stop offset="1" stopColor="#4F5BD5" />
+        </linearGradient>
+      </defs>
+      <rect x="4" y="4" width="40" height="40" rx="11" fill="url(#ig-grad)" />
+      <circle cx="24" cy="24" r="9" fill="none" stroke="#fff" strokeWidth="3.5" />
+      <circle cx="36" cy="12" r="2.6" fill="#fff" />
+    </svg>
+  );
+}
+
+function VenmoIcon() {
+  return (
+    <svg className="contact-icon" viewBox="0 0 48 48" aria-hidden="true">
+      <rect x="4" y="4" width="40" height="40" rx="10" fill="#008CFF" />
+      <path fill="#fff" d="M35.5 14.5c.8 1.6 1.2 3.2 1.2 5.2 0 7.6-6.5 17.4-9.8 23.3H16.4L12.6 13.6l10.4-1 2 19.4c1.7-2.9 5-9.3 5-13.7 0-2-.3-3.4-.9-4.6z" transform="scale(.92) translate(2,0)" />
+    </svg>
+  );
+}
+
 function Header({ page }) {
   return (
     <header className="site-header">
@@ -376,15 +430,18 @@ function Contact() {
         invitation? Reach out — I read everything.
       </p>
       <div className="contact-cards">
-        <a className="contact-card" href="mailto:ericnrgnash@gmail.com?subject=Art%20inquiry">
+        <a className="contact-card" href={GMAIL_WEB} onClick={openGmail} target="_blank" rel="noreferrer">
+          <GmailIcon />
           <span className="contact-label">Email</span>
           <strong>ericnrgnash@gmail.com</strong>
         </a>
         <a className="contact-card" href="https://instagram.com/epic.nrg" target="_blank" rel="noreferrer">
+          <InstagramIcon />
           <span className="contact-label">Instagram</span>
           <strong>@epic.nrg</strong>
         </a>
         <a className="contact-card" href={VENMO_WEB} onClick={openVenmo} target="_blank" rel="noreferrer">
+          <VenmoIcon />
           <span className="contact-label">Venmo</span>
           <strong>epic-nrg</strong>
         </a>
