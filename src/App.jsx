@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { pieces } from './data/content.js';
 import { encryptedBlog } from './data/blog.enc.js';
+import Lightbox from './components/Lightbox.jsx';
 
 const pages = [
   { id: 'home', label: 'Home' },
@@ -132,7 +133,7 @@ function Footer() {
   );
 }
 
-function Home() {
+function Home({ onOpenPiece }) {
   return (
     <main>
       <section className="hero">
@@ -165,7 +166,7 @@ function Home() {
         </div>
         <div className="grid three">
           {pieces.slice(0, 3).map((piece) => (
-            <PieceCard key={piece.slug} piece={piece} />
+            <PieceCard key={piece.slug} piece={piece} onOpen={onOpenPiece} />
           ))}
         </div>
       </section>
@@ -186,12 +187,18 @@ function Home() {
   );
 }
 
-function PieceCard({ piece }) {
+function PieceCard({ piece, onOpen }) {
   return (
     <article className="piece-card">
-      <div className="piece-frame">
+      <button
+        type="button"
+        className="piece-frame piece-open"
+        onClick={() => onOpen(piece.slug)}
+        aria-label={`View ${piece.title} full screen`}
+      >
         <img src={piece.image} alt={`${piece.title} — ${piece.subject}`} loading="lazy" />
-      </div>
+        <span className="piece-zoom-hint" aria-hidden="true">Tap to enlarge</span>
+      </button>
       <h3>{piece.title}</h3>
       <p className="piece-subject">{piece.subject}</p>
       <p>{piece.note}</p>
@@ -202,7 +209,7 @@ function PieceCard({ piece }) {
   );
 }
 
-function Gallery() {
+function Gallery({ onOpenPiece }) {
   return (
     <main className="page">
       <p className="eyebrow">Gallery</p>
@@ -215,7 +222,7 @@ function Gallery() {
       </p>
       <div className="grid two">
         {pieces.map((piece) => (
-          <PieceCard key={piece.slug} piece={piece} />
+          <PieceCard key={piece.slug} piece={piece} onOpen={onOpenPiece} />
         ))}
       </div>
       <p className="note">
@@ -456,15 +463,28 @@ function Contact() {
 
 export default function App() {
   const page = useHashPage();
+  const [lightboxIndex, setLightboxIndex] = useState(null);
+  const openPiece = (slug) => {
+    const i = pieces.findIndex((piece) => piece.slug === slug);
+    if (i >= 0) setLightboxIndex(i);
+  };
   return (
     <div className="app">
       <Header page={page} />
-      {page === 'home' && <Home />}
-      {page === 'gallery' && <Gallery />}
+      {page === 'home' && <Home onOpenPiece={openPiece} />}
+      {page === 'gallery' && <Gallery onOpenPiece={openPiece} />}
       {page === 'about' && <About />}
       {page === 'blog' && <Blog />}
       {page === 'contact' && <Contact />}
       <Footer />
+      {lightboxIndex !== null && (
+        <Lightbox
+          pieces={pieces}
+          index={lightboxIndex}
+          onClose={() => setLightboxIndex(null)}
+          onNavigate={setLightboxIndex}
+        />
+      )}
     </div>
   );
 }
